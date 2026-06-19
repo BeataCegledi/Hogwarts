@@ -1,0 +1,20 @@
+﻿# Media files (too large)
+*.mp4
+*.mp3
+*.mov
+*.avi
+
+# Images (optional - uncomment if you want to exclude)
+# *.png
+# *.jpg
+# *.jpeg
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.db
+
+# OS
+.DS_Store
+Thumbs.db

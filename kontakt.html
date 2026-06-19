@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Kontakt</title>
+        <link rel="stylesheet" href="./styles.css">
+    </head>
+    <body>
+            <header>
+            <div class="header-bild"></div>
+            <h1 class="magic">Magische Einschreibung für das neue Schuljahr in Hogwarts</h1>
+                <nav>
+                    <a href="./index.html">Startseite</a>
+                    <a href="./haeuser.html" target="_blank">Häuser</a>
+                    <a href="./unterricht.html" target="_blank">Unterricht</a>
+                    <a href="./kontakt.html" target="_blank">Kontakt</a>
+                </nav>
+                <hr>
+            </header>
+            
+            <main>
+
+                <form>
+                    <section class="form-text" id="form-titel">
+                        <h2 class="warning"> Achtung, angehende Hexen und Zauberer!</h2>
+                        <p>
+                            Bevor du die Große Halle betreten und den Sprechenden Hut aufsetzen kannst, müssen deine Daten im magischen Schulregister erfasst werden. Fülle das folgende Dokument sorgfältig aus. Falschangaben werden von Filch streng bestraft!
+                        </p>
+                    </section>
+                    <section class="form-text">
+                        <div class="form-group form-group-inline">
+                            <label for="name">Dein Name (wie im Muggel-Pass / Zauberer-Stammbaum)</label>
+                            <input type="text" name="name" id="name" placeholder="z.B. Harry Potter" required>
+                        </div>
+
+                        <div class="form-group form-group-inline">
+                            <label for="email">E-Eulen-Adresse (Deine E-Mail)</label>
+                            <input type="email" name="email" id="email" placeholder="name@eule.com" required>
+                        </div>
+
+                        <div class="form-group form-group-inline">
+                            <label for="password">Passwort (Sicherer als ein Schutzzauber)</label>
+                            <input type="password" name="password" id="password" placeholder="Geheimes Passwort (min. 10 max. 20 Charakter)" required minlength="10" maxlength="20">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="haus">Dein Wunsch-Haus (Hinweis: Der Sprechende Hut hat das letzte Wort!)</label>
+                            <select name="haus" id="haus" required>
+                                <option value="" disabled selected>Bitte auswählen...</option>
+                                <option value="gryffindor">Gryffindor, wo Mut und Tapferkeit wohnen</option>
+                                <option value="hufflepuff">Hufflepuff, wo Treue und Fleiß regieren</option>
+                                <option value="ravenclaw">Ravenclaw, wo Klugheit und Gelehrsamkeit zählen</option>
+                                <option value="slytherin">Slytherin, wo Stolz und Ehrgeiz führen</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fach">Welches Fach fasziniert dich am meisten?</label>
+                            <select name="fach" id="fach" required>
+                                <option value="" disabled selected>Bitte auswählen...</option>
+                                <option value="zaubertränke">Zaubertränke (Kessel rühren)</option>
+                                <option value="verwandlung">Verwandlung (Objekte morphen)</option>
+                                <option value="verteidigung">Verteidigung gegen die dunklen Künste (Flüche abwehren)</option>
+                                <option value="kräuterkunde">Kräuterkunde (Alraunen umtopfen)</option>
+                                <option value="flugunterricht">Flugunterricht (Besen reiten)</option>
+                            </select>
+                        </div>
+
+                        <fieldset>
+                            <legend>In welchem Schuljahr befindest du dich?</legend>
+                            <div class="option">
+                                <input type="radio" name="jahrgang" id="neuling" value="neuling">
+                                <label for="neuling">1. Klasse (Neuling / Erstklässler)</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="jahrgang" id="fortgeschritten" value="fortgeschritten">
+                                <label for="fortgeschritten">2. bis 4. Klasse (Fortgeschritten)</label>
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="jahrgang" id="profi" value="profi">
+                                <label for="profi">5. bis 7. Klasse (UTZ-Vorbereitung / Profi)</label>
+                            </div>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>Welche Ausrüstungsgegenstände bringst du mit? (Mehrfachauswahl möglich)</legend>
+                            <div class="option">
+                                <input type="checkbox" name="zauberstab" id="zauberstab">
+                                <label for="zauberstab">Zauberstab (Kern aus Phönixfeder, Drachenherzfaser oder Einhornhaar)</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" name="schulumhang" id="schulumhang">
+                                <label for="schulumhang">Schulumhang (schwarz, schlicht)</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" name="zinnkessel" id="zinnkessel">
+                                <label for="zinnkessel">Standard-Zinnkessel (Größe 2)</label>
+                            </div>
+                            <div class="option">
+                                <input type="checkbox" name="haustier" id="haustier">
+                                <label for="haustier">Magisches Haustier (Eule, Katze oder Kröte)</label>
+                            </div>
+                        </fieldset>
+
+                        <div class="form-group">
+                            <label for="nachricht">Besondere Anmerkungen oder Wünsche an die Schulleitung (z.B. Besen-Flugverbot, Allergien gegen Alraunensaft)</label>
+                            <textarea name="nachricht" id="nachricht" placeholder="Schreibe hier deine Nachricht an Professor McGonagall..."></textarea>
+                        </div>
+                    </section>
+
+                        <button type="submit" id="submitBtn">Per Eule abschicken & Einschreiben! 🦉</button>
+                </form>
+
+            </main>
+
+            <footer class="gold" id="noshadow">
+                <hr>
+                <p>&copy; 2026 Hogwarts-Online created by Beata Cegledi-Nanasi</p>
+            </footer>
+        </body>
+</html>

@@ -1,0 +1,227 @@
+<!--
+==========================================
+HTML & CSS ABENTEUER
+DIE MAGISCHE WEBSEITE VON HOGWARTS
+==========================================
+
+STORY
+
+Ein geheimer Zauber wurde ausgelöst.
+Die magische Webseite von Hogwarts ist verschwunden.
+
+Ohne diese Webseite können keine Stundenpläne,
+Zaubersprüche, Hauspunkte oder Quidditch-Termine
+mehr angezeigt werden.
+
+Du bist ein junger Web-Zauberer und musst eine
+mehrseitige Webseite erstellen, um Hogwarts zu retten.
+
+==========================================
+AUFGABE
+==========================================
+
+Erstelle eine Webseite mit mindestens 4 Seiten:
+
+- Startseite
+- Häuser
+- Unterricht
+- Kontakt
+
+Optional:
+
+- Galerie
+- Zaubersprüche
+- Quidditch
+
+==========================================
+HTML-PFLICHTAUFGABEN
+==========================================
+
+[ ] Header erstellen
+[ ] Logo einbauen
+[ ] Navigation erstellen
+[ ] Mehrere HTML-Seiten erstellen
+[ ] Seiten miteinander verlinken
+[ ] Überschriften verwenden
+[ ] Absätze verwenden
+[ ] Bilder einbauen
+[ ] Listen verwenden
+[ ] Tabelle erstellen
+[ ] Formular erstellen
+[ ] Audio einbauen
+[ ] Video einbauen
+[ ] Footer erstellen
+
+==========================================
+STARTSEITE
+==========================================
+
+Die Startseite soll enthalten:
+
+- Logo
+- Navigation
+- Große Überschrift
+- Begrüßungstext
+- Bild von Hogwarts oder einer magischen Schule
+
+Beispiel:
+
+Willkommen in Hogwarts
+
+Erstelle deine magische Webseite und rette
+die digitale Zauberwelt.
+
+==========================================
+HÄUSER-SEITE
+==========================================
+
+Erstelle eine Seite über die vier Häuser.
+
+Jedes Haus benötigt:
+
+- Name
+- Wappen oder Bild
+- Eigenschaften
+- Hausfarbe
+- Gründer
+- Kurze Beschreibung
+
+Beispiele:
+
+- Gryffindor
+- Hufflepuff
+- Ravenclaw
+- Slytherin
+
+Nutze dafür Boxen oder Karten.
+
+==========================================
+UNTERRICHT-SEITE
+==========================================
+
+Erstelle eine Seite mit Unterrichtsfächern.
+
+Nutze:
+ 
+- Überschriften
+- Absätze
+- Bilder
+- Eine ungeordnete Liste mit Schulfächern
+- Eine geordnete Liste mit deinem Stundenplan
+
+Beispiel-Schulfächer:
+
+- Zaubertränke
+- Verwandlung
+- Verteidigung gegen die dunklen Künste
+- Kräuterkunde
+- Geschichte der Zauberei
+
+==========================================
+TABELLEN-AUFGABE
+==========================================
+
+Erstelle eine Tabelle mit mindestens
+4 Unterrichtsstunden.
+
+Spalten:
+
+- Fach
+- Lehrer
+- Raum
+- Schwierigkeit
+
+==========================================
+KONTAKT-SEITE
+==========================================
+
+Erstelle ein Formular zur Anmeldung in Hogwarts.
+
+Das Formular soll enthalten:
+
+- Name
+- E-Mail
+- Passwort
+- Lieblingshaus
+- Lieblingsfach
+- Radio-Buttons für Jahrgang
+- Checkboxen für Schulmaterial
+- Textarea für eine Nachricht an die Schulleitung
+- Senden-Button
+
+==========================================
+MEDIA-AUFGABE
+==========================================
+
+Baue ein:
+
+- Bild
+- Audio
+- Video
+
+Ideen:
+
+- Magische Hintergrundmusik
+- Video einer Zauberschule
+- Bild eines Schlosses
+- Bild eines Zauberstabs
+
+==========================================
+CSS-PFLICHTAUFGABEN
+==========================================
+
+Verwende:
+
+[ ] Externe CSS-Datei
+[ ] Element-Selektoren
+[ ] Klassen-Selektoren
+[ ] ID-Selektoren
+[ ] margin
+[ ] padding
+[ ] border
+[ ] border-radius
+[ ] Farben
+[ ] Hover-Effekte
+[ ] linear-gradient
+
+==========================================
+RECHERCHE-AUFGABEN
+==========================================
+
+Suche selbst heraus:
+
+1. Wie bindet man Audio in HTML ein?
+2. Wie bindet man Videos in HTML ein?
+3. Was ist der Unterschied zwischen margin und padding?
+4. Wie funktioniert linear-gradient?
+5. Wie gestaltet man Tabellen mit CSS?
+6. Wie erstellt man eine Sticky Navigation?
+7. Wie bindet man eine besondere Schriftart ein?
+
+==========================================
+BONUS-AUFGABEN
+==========================================
+
+- Galerie erstellen
+- Sticky Navigation
+- Responsive Design
+- Hover-Effekte
+- Google Fonts
+- Animierte Buttons
+- Dunkles Zauberschul-Design
+- Hauskarten mit Schatten
+- Punkte-Tabelle für die Häuser
+- Zauberspruch-Liste erstellen
+
+==========================================
+ENDBOSS
+==========================================
+
+Deine Webseite soll aussehen wie
+eine magische Schul-Webseite aus einer Fantasy-Welt.
+
+Zeige alles, was du über HTML und CSS
+gelernt hast.
+
+Viel Erfolg bei deiner magischen Web-Mission.
+-->
