@@ -1,10 +1,10 @@
 # 🪄 Hogwarts-Online
 
-> Eine interaktive Webseite zum Thema Hogwarts mit HTML, CSS und Video-Animation — entwickelt im Rahmen der Berufsschulausbildung zur Fachinformatikerin Anwendungsentwicklung (Lernfeld 10).
+> Eine interaktive Webseite zum Thema Hogwarts mit HTML & CSS — entwickelt im Rahmen der Berufsschulausbildung zur Fachinformatikerin Anwendungsentwicklung (Lernfeld 10).
 
 ## 📋 Projektbeschreibung
 
-Hogwarts-Online ist eine thematische Webpräsentation, die die Zauberschule Hogwarts in ein modernes Web-Abenteuer verwandelt. Das Projekt verbindet responsives Webdesign mit einer Python-gestützten Video-Generierung, um eine immersive Lernerfahrung zu schaffen. Die narrative Rahmenhandlung („Restauration der magischen Webseite") macht das Lernen von Web-Technologien spannend und motivierend.
+Hogwarts-Online ist eine thematische Webpräsentation, die die Zauberschule Hogwarts in ein modernes Web-Abenteuer verwandelt. Das Projekt nutzt responsives Webdesign mit einer fesselnden narrativen Rahmenhandlung („Restauration der magischen Webseite"), um das Lernen von Web-Technologien spannend und motivierend zu gestalten.
 
 ## 🔧 Funktionsumfang
 
@@ -23,16 +23,8 @@ Hogwarts-Online ist eine thematische Webpräsentation, die die Zauberschule Hogw
 - Integrierte Multimedia (Video, Audio)
 - Barrierefreiheit (semantisches HTML, alt-Texte)
 
-### Python Video-Generator
-`hogwarts_video.py` erstellt automatisch ein **1,5-Minuten-Präsentationsvideo**:
-- Lädt Haus-Embleme und Schulfotos
-- Overlaid dynamische Titel & Untertitel (PIL)
-- Fade-in/Fade-out-Effekte
-- Exportiert als MP4 (H.264, 1280×720 @ 24fps)
-
 ## 💡 Verwendete Konzepte
 
-### Web-Technologien
 | Konzept | Anwendung |
 |---|---|
 | **Semantisches HTML5** | `<header>`, `<nav>`, `<main>`, `<article>`, `<footer>` für barrierefreie Struktur |
@@ -41,50 +33,32 @@ Hogwarts-Online ist eine thematische Webpräsentation, die die Zauberschule Hogw
 | **Media Queries** | Mobile-first Design für alle Bildschirmgrößen |
 | **Externe Stylesheets** | Zentrale Stilverwaltung über styles.css |
 
-### Python / Video-Generierung
-| Konzept | Anwendung |
-|---|---|
-| **moviepy** | Video-Sequenzen zusammenfügen, Effekte |
-| **Pillow (PIL)** | Text auf Bildern rendern, Layering |
-| **NumPy Arrays** | Frame-Manipulationen & Alpha-Blending |
-| **Funktionen & Modularität** | `lade_bild()`, `text_auf_bild()`, `erstelle_szene()` |
-| **Fehlerbehandlung** | Try/Except für Font-Fallbacks |
-| **Konfiguration** | Zentrale SZENEN-Liste für einfache Anpassung |
-
 ## ▶️ Ausführen
 
-### Webseite im Browser öffnen
+**Webseite im Browser öffnen:**
 ```bash
-# Einfach index.html im Browser öffnen oder lokalen Server starten:
+# Option 1: index.html direkt im Browser öffnen
+# Option 2: Lokaler Server (für beste Performance)
 python -m http.server 8000
 # Dann: http://localhost:8000
 ```
 
-### Video generieren
-```bash
-# Voraussetzungen installieren:
-pip install moviepy pillow numpy
+## 👩‍💻 Über die Entwicklerin & KI-Nutzung
 
-# Video erstellen:
-python hogwarts_video.py
-# Ausgabe: hogwarts_video.mp4 (ca. 1-2 Min. Generierungszeit)
-```
+Dieses Projekt zeigt meine Fähigkeit im **Webdesign und Responsive-Entwicklung**. Das Projekt wurde entwickelt als Übungsaufgabe im **Lernfeld 10 (Benutzerinteraktion und Nutzungsorientierte Entwicklung)** der Fachinformatiker-Ausbildung.
 
-**Voraussetzungen:**
-- Python 3.8+
-- moviepy, pillow, numpy (via pip)
-- FFmpeg (wird von moviepy benötigt)
-- Bilderordner `images/` mit Hogwarts-Assets
+### Code-Eigenleistung
+- **HTML:** 90% selbst geschrieben
+- **CSS:** 70% selbst geschrieben
+- Der Rest: KI (Claude, Gemini) für Hilfe, Debugging und Verbesserungen
 
-## 👩‍💻 Über die Entwicklerin
+### AI-generierte Assets
+- **Alle Bilder** (House Embleme, Backgrounds, Hogwarts-Schule): Mit Gemini generiert
+- **Musik & Audio:** Mit Gemini generiert
+- **Narrative & Texte:** Kreativ mit Gemini verfasst
 
-Dieses Projekt zeigt meine Fähigkeit, **Web-Technologien (HTML, CSS) mit Python-Scripting zu verbinden** und dabei eine fesselnde User-Experience zu schaffen. Die Video-Generierung demonstriert:
-- Automatisierung von Medienerstellung
-- Bildverarbeitung & Compositing
-- Fehlertolerante Code-Struktur
-
-Das Projekt wurde entwickelt als Übungsaufgabe im **Lernfeld 10 (Benutzerinteraktion und Nutzungsorientierte Entwicklung)** der Fachinformatiker-Ausbildung.
+Das Projekt demonstriert die sinnvolle Integration von KI-Tools in den Lernprozess: Die Kernlogik und Struktur entsteht durch eigenes Lernen und Experimentieren, während KI als Werkzeug für zeitraubende kreative Aufgaben und Verbesserungsvorschläge genutzt wird.
 
 ---
 
-*Alle Bilder und Medien sind zu Lernzwecken lizenziert.* 🪄✨
+*Bilder, Musik und Texte: Gemini-generiert zu Lernzwecken.* 🪄✨
