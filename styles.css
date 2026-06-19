@@ -10,8 +10,8 @@ html {
 header {
     display: flex;
     flex-direction: column;
-    min-width: 100vw;
-    margin: 0px 20px 0px 0px;
+    min-width: 100%;
+    margin: 0;
     /* sticky statt fixed: Header (Bild, Text, Links) bleibt beim
        Scrollen oben, ohne den Inhalt darunter zu verdecken */
     position: sticky;
@@ -83,25 +83,40 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    min-width: 100vw;
+    min-width: 100%;
+    margin: 0;
     background-color: #1a1a1a;
+}
+
+.kontakt-page {
+    height: 100vh;
+    overflow: hidden;
+}
+
+.kontakt-page main {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
 }
 
 form {
     position: relative;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    min-height: 100vh;
+    justify-content: flex-start;
+    flex: 1 1 auto;
+    min-height: 0;
     border-radius: 20px;
     border: 4px solid rgba(212, 175, 55, 0.7);
-    
+
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 15px rgba(212, 175, 55, 0.2);
     box-sizing: border-box;
 
     background-image: url('./images/hogwarts-kontakt-pergament.jpg');
-    background-size: contain;
-    overflow: hidden scroll; /* alul: , oldalt: */
+    background-size: cover;
+    overflow: hidden auto;
     background-position: center top;
     background-repeat: no-repeat;
     color: hsl(21, 97%, 14%);
