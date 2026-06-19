@@ -57,8 +57,8 @@ Dieses Projekt zeigt meine Fähigkeit im **Webdesign und Responsive-Entwicklung*
 - **Musik & Audio:** Mit Gemini generiert
 - **Narrative & Texte:** Kreativ mit Gemini verfasst
 
-Das Projekt demonstriert die sinnvolle Integration von KI-Tools in den Lernprozess: Die Kernlogik und Struktur entsteht durch eigenes Lernen und Experimentieren, während KI als Werkzeug für zeitraubende kreative Aufgaben und Verbesserungsvorschläge genutzt wird.
+Das Projekt demonstriert die sinnvolle Integration von KI-Tools in den Lernprozess: Die Kernlogik und Struktur entsteht durch eigenes Lernen und Experimentieren, während KI als Werkzeug für zeitraubende kreative Aufgaben, als Lernhilfe und Verbesserungsvorschläge genutzt wird.
 
 ---
 
-*Bilder, Musik und Texte: Gemini-generiert zu Lernzwecken.* 🪄✨
+*Bilder, Musik und kreative Texte: Gemini-generiert *
