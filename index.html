@@ -10,20 +10,28 @@
         <header>
             <div class="header-bild"></div>
             <h1 class="magic">Hogwarts-Online</h1>
-            
+
+            <!-- Hamburger-Menü (Checkbox-Hack, siehe styles.css):
+                 Die Checkbox merkt sich "Menü offen/zu", das Label
+                 daneben ist das klickbare ☰-Icon. Auf Desktop-Breite
+                 ist das Icon per CSS unsichtbar und die Nav normal
+                 sichtbar - es ändert sich dort also nichts. -->
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="hamburger" aria-label="Menü öffnen/schließen">&#9776;</label>
+
             <nav>
                 <a href="./index.html">Startseite</a>
-                <a href="./haeuser.html" target="_blank">Häuser</a>
-                <a href="./unterricht.html" target="_blank">Unterricht</a>
-                <a href="./kontakt.html" target="_blank">Kontakt</a>
+                <a href="./haeuser.html">Häuser</a>
+                <a href="./unterricht.html">Unterricht</a>
+                <a href="./kontakt.html">Kontakt</a>
             </nav>
         </header>
 
         <main>
-            <h2 class="magic" id="titel">Restauration der magische Webseite</h2>
+            <h2 class="magic" id="titel">Restauration der magischen Webseite</h2>
             <img class="bild" src="./images/Hogwarts-schule.png" alt="Das Bild zeigt Hogwarts in der Abenddämmerung. Subtile blaue Datenströme und magische Linien (wie die im Logo) um die Türme und Mauern weben. Dies symbolisiert, wie die Web-Magie die verschwundenen Informationen und die digitale Infrastruktur der Schule wiederherstellt. Es ist ein hoffnungsvoller und atmosphärischer Hintergrund." width="48%">
             <video class="bild" src="./media/hogwarts_video.mp4" controls width="47%" poster="./images/hogwarts-magic-book.jpg"></video>
-            <audio src="./media/hogwarts_music.mp3" type="video/mp4" controls autoplay loop></audio>
+            <audio src="./media/hogwarts_music.mp3" controls autoplay loop></audio>
             <article class="box">
                 <h2 class="gold">Willkommen in Hogwarts!</h2>
                 <h3 class="gold">Erstelle deine magische Webseite und rette die digitale Zauberwelt.</h3>
@@ -58,7 +66,7 @@
             <h2 class="magic">Lumos für deinen Bildschirm!</h2>
         </main>
 
-        <footer class="gold" id="noshadow">
+        <footer class="gold noshadow">
             <p>&copy; 2026 Hogwarts-Online created by Beata Cegledi-Nanasi</p>
         </footer>
     </body>

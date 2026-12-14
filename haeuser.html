@@ -11,11 +11,24 @@
             <div class="header-bild"></div>
             <h1 class="magic">Hier bekommst du einen Einblick für unseren Häuser: </h1>
 
+                <!-- Hamburger-Menü (Checkbox-Hack, siehe styles.css):
+                     Die Checkbox merkt sich "Menü offen/zu", das Label
+                     daneben ist das klickbare ☰-Icon. Weil der CSS-Selektor
+                     ".menu-toggle:checked ~ nav" ALLE nachfolgenden
+                     <nav>-Geschwister trifft, klappen hier auf Mobile
+                     sowohl die Hauptnavigation als auch die Haus-Anker-
+                     navigation (#haeuser) gemeinsam über denselben
+                     Hamburger auf/zu. Auf Desktop-Breite ist das Icon
+                     per CSS unsichtbar und beide Navs bleiben normal
+                     sichtbar - es ändert sich dort also nichts. -->
+                <input type="checkbox" id="menu-toggle" class="menu-toggle">
+                <label for="menu-toggle" class="hamburger" aria-label="Menü öffnen/schließen">&#9776;</label>
+
                 <nav>
                     <a href="./index.html">Startseite</a>
-                    <a href="./haeuser.html" target="_blank">Häuser</a>
-                    <a href="./unterricht.html" target="_blank">Unterricht</a>
-                    <a href="./kontakt.html" target="_blank">Kontakt</a>
+                    <a href="./haeuser.html">Häuser</a>
+                    <a href="./unterricht.html">Unterricht</a>
+                    <a href="./kontakt.html">Kontakt</a>
                 </nav>
 
                 <nav id="haeuser">
@@ -31,7 +44,7 @@
                 <div class="haus-spalte">
                     <h2 class="gold">Das Haus Gryffindor</h2>
                     <article class="box" id="gryffindor">
-                        <h3 class="gold" id="darker">Steckbrief</h3>
+                        <h3 class="gold darker">Steckbrief</h3>
                         <dl>
                             <dt>Kategorie </dt> <dd>Magische Daten</dd>
                             <dt>Name: </dt> <dd>Gryffindor</dd>
@@ -40,7 +53,7 @@
                             <dt>Wappentier</dt> <dd>Magische Daten</dd>
                         </dl>
 
-                        <h3 class="gold" id="darker">Eigenschaften</h3>
+                        <h3 class="gold darker">Eigenschaften</h3>
                         <strong>Die Schüler von Gryffindor zeichnen sich durch ganz besondere Charaktermerkmale aus</strong>
                         <br>
                         <ul>
@@ -64,7 +77,7 @@
                 <div class="haus-spalte">
                     <h2 class="gold">Das Haus Hufflepuff</h2>
                     <article class="box" id="hufflepuff">
-                        <h3 class="gold" id="darker">Steckbrief</h3>
+                        <h3 class="gold darker">Steckbrief</h3>
                         <dl>
                             <dt>Kategorie</dt> <dd>Magische Daten</dd>
                             <dt>Name:</dt> <dd>Hufflepuff</dd>
@@ -73,7 +86,7 @@
                             <dt>Wappentier</dt> <dd>Ein fleißiger Dachs</dd>
                         </dl>
 
-                        <h3 class="gold" id="darker">Eigenschaften</h3>
+                        <h3 class="gold darker">Eigenschaften</h3>
                         <strong>Die Schüler von Hufflepuff zeichnen sich durch ganz besondere Charaktermerkmale aus</strong>
                         <br>
                         <ul>
@@ -97,7 +110,7 @@
                 <div class="haus-spalte">
                     <h2 class="gold">Das Haus Ravenclaw</h2>
                     <article class="box" id="ravenclaw">
-                        <h3 class="gold" id="darker">Steckbrief</h3>
+                        <h3 class="gold darker">Steckbrief</h3>
                         <dl>
                             <dt>Kategorie</dt> <dd>Magische Daten</dd>
                             <dt>Name:</dt> <dd>Ravenclaw</dd>
@@ -106,7 +119,7 @@
                             <dt>Wappentier</dt> <dd>Ein stolzer Adler</dd>
                         </dl>
 
-                        <h3 class="gold" id="darker">Eigenschaften</h3>
+                        <h3 class="gold darker">Eigenschaften</h3>
                         <strong>Die Schüler von Ravenclaw zeichnen sich durch ganz besondere Charaktermerkmale aus</strong>
                         <br>
                         <ul>
@@ -130,7 +143,7 @@
                 <div class="haus-spalte">
                     <h2 class="gold">Das Haus Slytherin</h2>
                     <article class="box" id="slytherin">
-                        <h3 class="gold" id="darker">Steckbrief</h3>
+                        <h3 class="gold darker">Steckbrief</h3>
                         <dl>
                             <dt>Kategorie</dt> <dd>Magische Daten</dd>
                             <dt>Name:</dt> <dd>Slytherin</dd>
@@ -139,7 +152,7 @@
                             <dt>Wappentier</dt> <dd>Eine listige Schlange</dd>
                         </dl>
 
-                        <h3 class="gold" id="darker">Eigenschaften</h3>
+                        <h3 class="gold darker">Eigenschaften</h3>
                         <strong>Die Schüler von Slytherin zeichnen sich durch ganz besondere Charaktermerkmale aus</strong>
                         <br><br>
                         <ul>
@@ -161,7 +174,7 @@
                 </div>
             </section>
         </main>
-        <footer class="gold" id="noshadow">
+        <footer class="gold noshadow">
             <hr>
             <p>&copy; 2026 Hogwarts-Online created by Beata Cegledi-Nanasi</p>
         </footer>

@@ -1,5 +1,5 @@
 ﻿* {
-    font-family: 'Lucida Handwriting';
+    font-family: 'Lucida Handwriting', cursive;
     color: hsl(21, 97%, 14%);
 }
 
@@ -37,7 +37,6 @@ header h1 {
     text-align: center;
     color: rgb(248, 219, 4);
     font-weight: bold;
-    font-style: cursive;
     text-shadow: 0px 10px 10px rgb(248, 219, 4);
 }
 
@@ -73,10 +72,52 @@ nav a {
 }
 
 nav a:hover {
-    color: rgb(248, 219, 4); 
-    transition: color 0.3s, text-shadow 0.3s;
+    /* transition steht schon auf "nav a" und gilt für alle Zustände,
+       hier nochmal zu wiederholen wäre nur eine doppelte Deklaration. */
+    color: rgb(248, 219, 4);
     text-shadow: 10px 10px 5px rgb(248, 219, 4);
 }
+
+/* ============================================================
+   MOBILE-NAVIGATION: HAMBURGER-MENÜ OHNE JAVASCRIPT
+   ============================================================
+   Technik = "Checkbox-Hack":
+   - Eine unsichtbare Checkbox (.menu-toggle) speichert nur einen
+     Zustand: angehakt = "Menü offen", nicht angehakt = "Menü zu".
+   - Das <label for="menu-toggle"> ist optisch das Hamburger-Icon (☰).
+     Weil "for" auf die "id" der Checkbox zeigt, hakt ein Klick auf
+     das Label die Checkbox an/aus - ganz ohne JS-Klick-Handler.
+   - Mit dem CSS-Selektor ".menu-toggle:checked ~ nav" wird "nav"
+     nur dann angezeigt, wenn die Checkbox angehakt ist.
+     ("~" = allgemeiner Geschwister-Selektor: wähle alle <nav>, die im
+     HTML NACH der Checkbox als Geschwister-Element vorkommen.)
+   Auf großen Bildschirmen ist das Icon unsichtbar (display: none)
+   und wird erst in der Media Query weiter unten eingeblendet -
+   Desktop-Nutzer sehen also weiterhin die normale, horizontale Nav.
+*/
+
+/* Die Checkbox selbst soll man nie sehen, sie ist nur Datenspeicher. */
+.menu-toggle {
+    display: none;
+}
+
+/* Hamburger-Icon: auf dem Desktop standardmäßig ausgeblendet. */
+.hamburger {
+    display: none;
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    font-size: 2.2rem;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 20;
+    color: rgb(248, 219, 4);
+    user-select: none;
+}
+
+/* Die eigentliche Media Query für das mobile Layout steht bewusst am
+   ENDE dieser Datei (siehe ganz unten) - mehr dazu in der Erklärung
+   dort, direkt über dem "@media (max-width: 768px)"-Block. */
 
 body {
     display: flex;
@@ -119,7 +160,8 @@ form {
     overflow: hidden auto;
     background-position: center top;
     background-repeat: no-repeat;
-    color: hsl(21, 97%, 14%);
+    /* kein eigenes "color" nötig - die Farbe kommt schon vom
+       universellen "*"-Selektor ganz oben in der Datei */
     font-size: 18px;
     font-weight: bold;
 }
@@ -184,7 +226,7 @@ legend {
     font-size: 18px;
     font-weight: bold;
     padding: 0 10px;
-    color: hsl(21, 97%, 14%);
+    /* kein eigenes "color" nötig - kommt schon vom "*"-Selektor */
 }
 
 .option {
@@ -225,6 +267,9 @@ form button {
     border-radius: 10px;
     font-size: 16px;
     font-weight: bold;
+    /* anders als bei "form"/"legend" hier NICHT redundant: <button>
+       erbt "color" im Browser-Standardstil nicht vom Elternelement,
+       ohne diese Zeile wäre der Text schwarz statt dunkelbraun */
     color: hsl(21, 97%, 14%);
     cursor: pointer;
     box-shadow:
@@ -260,22 +305,36 @@ form button:active {
     color: inherit;
 }
 
-.gold#darker {
+/* Modifier-Klassen statt IDs: ".darker" und ".noshadow" werden auf
+   mehreren Elementen pro Seite gebraucht (z.B. 8x auf haeuser.html) -
+   eine "id" darf laut HTML-Spezifikation aber pro Seite nur EINMAL
+   vorkommen. Als Klasse sind Mehrfachverwendungen problemlos gültig. */
+.gold.darker {
     color: rgba(90, 72, 9, 0.925);
     text-shadow: 0px 10px 10px rgb(134, 110, 30);
 }
 
-.gold#noshadow {
+.gold.noshadow {
     text-shadow: none;
 }
 
-.box{
+/* Basis-Optik, die .box UND .beschreibung-box teilen (gleicher
+   Goldverlauf, Rahmen, Radius, Innenabstand, Textfarbe) - einmal
+   zentral definiert statt die gleichen Werte zwei Mal zu pflegen. */
+.box,
+.beschreibung-box {
     background: linear-gradient(135deg, #f9ebc4 0%, #e9cf78 60%, #ceb168 100%);
     border: 2px solid #ab945e;
     border-radius: 20px;
-    backdrop-filter: blur(5px); 
+    padding: 20px;
+    color: #2c2c2c;
+    overflow: hidden;
+}
+
+.box {
+    backdrop-filter: blur(5px);
     max-width: 95%;
-    box-shadow: 
+    box-shadow:
         inset 4px 4px 12px rgba(255, 250, 200, 0.9),
         inset -5px -5px 15px rgba(101, 84, 20, 0.4),
         inset 0 1px 3px rgba(255, 255, 255, 0.8),
@@ -285,9 +344,6 @@ form button:active {
         0 0 10px rgba(233, 207, 120, 0.6),
         0 0 20px rgba(206, 177, 104, 0.3),
         0 -3px 8px rgba(255, 255, 220, 0.6);
-    padding: 20px;
-    color: #2c2c2c;
-    overflow: hidden;
 }
 
 #haeuser {
@@ -313,8 +369,6 @@ a[href="#slytherin"] {
     color: rgba(63, 156, 107, 0.85);
     font-weight: bold;
 }
-
-
 
 .magic {
 
@@ -360,7 +414,7 @@ a[href="#slytherin"] {
     -webkit-background-clip: text;     /* Verlauf nur auf den Buchstaben */
     background-clip: text;
     color: transparent;                /* echte Schriftfarbe ausblenden */
-    text-shadow: 5px 10px 15px rgb(248, 219, 4);  /* parameter*/
+    text-shadow: 5px 10px 15px rgb(248, 219, 4);
     letter-spacing: 0.04em;
     font-weight: 700;
     font-size: 1.5em;
@@ -393,17 +447,11 @@ a[href="#slytherin"] {
 }
 
 .beschreibung-box {
-    background: linear-gradient(135deg, #f9ebc4 0%, #e9cf78 60%, #ceb168 100%);
-    border: 2px solid #ab945e;
-    border-radius: 20px;
     box-shadow:
         inset 4px 4px 12px rgba(255, 250, 200, 0.9),
         inset -5px -5px 15px rgba(101, 84, 20, 0.4),
         0 8px 20px rgba(101, 84, 20, 0.5);
-    padding: 20px;
     margin-top: 20px;
-    color: #2c2c2c;
-    overflow: hidden;
 }
 
 #gryffindor {
@@ -428,6 +476,21 @@ a[href="#slytherin"] {
     background-image: url('./images/slytherin-background.png');
     border-color: rgba(26, 95, 53, 0.6);
     aspect-ratio: 443 / 775;
+}
+
+/* Eigenschaften, die bei allen vier Häusern identisch sind, statt
+   sie vier Mal einzeln zu wiederholen. */
+#gryffindor,
+#hufflepuff,
+#ravenclaw,
+#slytherin {
+    box-sizing: border-box;
+    background-size: 100% auto;
+    background-position: top center;
+    background-repeat: no-repeat;
+    padding-left: 20%;
+    padding-right: 20%;
+    padding-top: 25%;
 }
 
 .box dl {
@@ -459,19 +522,6 @@ a[href="#slytherin"] {
     padding-bottom: 0;
 }
 
-#gryffindor,
-#hufflepuff,
-#ravenclaw,
-#slytherin {
-    box-sizing: border-box;
-    background-size: 100% auto;
-    background-position: top center;
-    background-repeat: no-repeat;
-    padding-left: 20%;
-    padding-right: 20%;
-    padding-top: 25%;
-}
-
 .haus {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -495,6 +545,13 @@ audio {
     display: block;
     margin: 0 auto;
     width: 300px;
+    /* max-width zusätzlich zur festen width: Auf einem sehr schmalen
+       Handy (< 300px Innenbreite, z.B. mit Padding davor/danach) würde
+       "width: 300px" allein den Player breiter als der Bildschirm
+       machen -> horizontales Scrollen. "max-width: 90%" lässt den
+       Player auf großen Screens bei 300px, schrumpft ihn aber lieber
+       als die Seite breiter zu machen als der Viewport. */
+    max-width: 90%;
 }
 
 .lehrfach-grid {
@@ -573,4 +630,168 @@ audio {
 
 .box tbody tr:nth-child(even) td {
     background: rgba(251, 230, 168, 0.6);
+}
+
+/* ============================================================
+   BREAKPOINT: ab 768px (typische Tablet-/Handy-Breite) wechseln
+   wir auf ein mobiles Layout. "max-width: 768px" heißt: Diese
+   Regeln gelten NUR, wenn das Browserfenster 768px oder schmaler
+   ist - oberhalb von 768px bleibt alles beim alten Desktop-Layout.
+
+   WICHTIG zur Position dieses Blocks: Er steht bewusst als LETZTES
+   im Stylesheet. Bei zwei CSS-Regeln mit der GLEICHEN Spezifität
+   (z.B. zwei Mal einfach ".wappen") gewinnt die Regel, die weiter
+   UNTEN in der Datei steht - unabhängig davon, ob sie in einer
+   Media Query steckt oder nicht! Hätte dieser Block weiter oben
+   gestanden (z.B. direkt nach der Nav), hätten spätere,
+   ungeschützte Regeln wie ".wappen" oder ".lehrfach-grid" ihn
+   wieder überschrieben - genau das ist der Grund, warum die
+   Steckbriefe auf "haeuser.html" und das Layout auf
+   "unterricht.html" beim ersten Versuch nicht responsive wurden.
+   ============================================================ */
+@media (max-width: 768px) {
+
+    /* Überschrift im Header:
+       Vorher stand h1 fest auf "position: absolute; left: 200px;
+       right: 200px;". Auf einem 375px breiten Handy bleibt dadurch
+       kaum noch Platz übrig -> der Text wurde zusammengequetscht und
+       hat mit der Nav darunter überlappt (genau der Bug aus dem
+       Feedback-Screenshot). Lösung: zurück in den normalen
+       Dokumentenfluss (position: static) mit kleinerer Schrift,
+       damit der Titel einfach normal in mehreren Zeilen umbricht. */
+    header h1 {
+        position: static;
+        left: auto;
+        right: auto;
+        margin: 8px 16px 4px;
+        font-size: 1.3rem;
+    }
+
+    /* Hamburger-Icon einblenden, sobald wir im mobilen Bereich sind. */
+    .hamburger {
+        display: block;
+    }
+
+    /* Die Navigation ist auf Mobile standardmäßig UNSICHTBAR.
+       Vorher hatte "nav" feste Werte wie "gap: 60px" und
+       "font-size: 2rem", die für 4 Links weit mehr als 375px Breite
+       brauchen -> die Leiste lief seitlich aus dem Bildschirm (deshalb
+       fehlte z.B. "Startseite" im Screenshot). Jetzt läuft die Liste
+       stattdessen untereinander (column), ist schmaler/kleiner und
+       wird nur per Hamburger-Klick überhaupt eingeblendet. */
+    nav {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 90%;
+        gap: 10px;
+        font-size: 1.3rem;
+        padding: 16px;
+    }
+
+    /* Der eigentliche Trick des Checkbox-Hacks: Ist die Checkbox
+       angehakt, bekommt jedes nachfolgende <nav>-Geschwister wieder
+       "display: flex" und wird sichtbar. */
+    .menu-toggle:checked ~ nav {
+        display: flex;
+    }
+
+    /* Inhalts-Grids: vorher standen die Spalten fest nebeneinander
+       ("3fr 1fr" bzw. "1fr 1fr"). Auf einem schmalen Screen würde
+       dadurch jede Spalte winzig schmal werden. Mit "1fr" (= eine
+       einzige Spalte) stapeln sich die Elemente stattdessen
+       übereinander und bleiben gut lesbar. */
+    .lehrfach-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .haus {
+        grid-template-columns: 1fr;
+    }
+
+    /* Bild + Video auf der Startseite standen per HTML-Attribut
+       (width="48%" / width="47%") fest nebeneinander. Eine CSS-Regel
+       aus dem Stylesheet hat Vorrang vor dem alten HTML-"width"-
+       Attribut, daher reicht diese eine Regel, um beide Elemente auf
+       100% Breite zu setzen, sodass sie übereinander stapeln statt
+       sich gegenseitig zu stauchen. */
+    main img.bild,
+    main video.bild {
+        width: 100%;
+    }
+
+    /* --- Kontaktformular (kontakt.html) --- */
+
+    /* ".form-group-inline" stellt Label und Eingabefeld bewusst
+       nebeneinander (flex-direction: row). Bei langen Labels wie
+       "E-Eulen-Adresse (Deine E-Mail)" bleibt auf einem schmalen
+       Screen kaum noch Platz für das Eingabefeld selbst übrig. Auf
+       Mobile stapeln wir deshalb wie bei einer normalen .form-group:
+       Label oben, Feld darunter - klarer lesbar und leichter zu treffen. */
+    .form-group-inline {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* ".form-text" hatte 20% Rand links UND rechts. Das war für breite
+       Desktop-Fenster gedacht, damit der Text nicht zu breit wird. Auf
+       einem 375px-Handy blieben dadurch nur noch ca. 60% der Breite für
+       den Inhalt - das Formular wirkte unnötig eingequetscht. Auf
+       Mobile reicht ein kleiner, fester Rand statt eines prozentualen. */
+    .form-text {
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+    /* Checkbox-/Radio-Zeilen (".option") hatten 40px Einzug links, was
+       auf einem schmalen Screen unnötig viel von der schon knappen
+       Breite verschenkt. */
+    .option {
+        margin-left: 12px;
+        gap: 12px;
+    }
+
+    /* --- Häuser-Seite (haeuser.html) --- */
+
+    /* ".wappen" stand bisher als "float: left; width: 25%" links neben
+       dem Fließtext. Auf einem schmalen Screen wird das Wappen dadurch
+       winzig und der Text umfließt es eng in nur 1-2 Wörtern pro Zeile
+       - schlecht lesbar. Auf Mobile zeigen wir das Wappen stattdessen
+       in voller Breite ÜBER dem Text (kein float mehr). */
+    .wappen {
+        float: none;
+        width: 100%;
+        margin: 0 0 12px 0;
+    }
+
+    /* Die vier Steckbrief-Karten (#gryffindor, #hufflepuff, #ravenclaw,
+       #slytherin) hatten 20% Innenabstand links/rechts - kalibriert für
+       die ursprüngliche 2-spaltige Desktop-Anordnung. Jetzt, wo ".haus"
+       (siehe oben) auf Mobile einspaltig ist, ist die Karte selbst schon
+       breiter; trotzdem verschenkt 20% Rand auf jeder Seite unnötig viel
+       Platz für den Text. Wir lassen "aspect-ratio" und "background-size"
+       bewusst unverändert (sie sind exakt auf das Hintergrundbild
+       abgestimmt) und reduzieren nur den seitlichen Innenabstand, damit
+       der Text mehr Breite zum Umbrechen hat und weniger leicht an
+       "overflow: hidden" (siehe ".box") anstößt. */
+    #gryffindor,
+    #hufflepuff,
+    #ravenclaw,
+    #slytherin {
+        padding-left: 10%;
+        padding-right: 10%;
+    }
+
+    /* --- Tabellen (unterricht.html) --- */
+
+    /* Die Tabelle hat 4 Spalten mit teils langem Text (z.B. "Extrem
+       hoch (Überlebenswichtig!)"). Mit dem normalen Innenabstand und
+       der normalen Schriftgröße wird jede Spalte auf einem schmalen
+       Screen sehr eng. Etwas weniger Padding und eine leicht kleinere
+       Schrift schaffen mehr Platz für den eigentlichen Inhalt. */
+    .box th,
+    .box td {
+        padding: 6px 8px;
+        font-size: 0.9rem;
+    }
 }

@@ -8,13 +8,22 @@
     </head>
     <body class="kontakt-page">
             <header>
-            <div class="header-bild"></div>
-            <h1 class="magic">Magische Einschreibung für das neue Schuljahr in Hogwarts</h1>
+                <div class="header-bild"></div>
+                <h1 class="magic">Magische Einschreibung für das neue Schuljahr in Hogwarts</h1>
+
+                <!-- Hamburger-Menü (Checkbox-Hack, siehe styles.css):
+                     Die Checkbox merkt sich "Menü offen/zu", das Label
+                     daneben ist das klickbare ☰-Icon. Auf Desktop-Breite
+                     ist das Icon per CSS unsichtbar und die Nav normal
+                     sichtbar - es ändert sich dort also nichts. -->
+                <input type="checkbox" id="menu-toggle" class="menu-toggle">
+                <label for="menu-toggle" class="hamburger" aria-label="Menü öffnen/schließen">&#9776;</label>
+
                 <nav>
                     <a href="./index.html">Startseite</a>
-                    <a href="./haeuser.html" target="_blank">Häuser</a>
-                    <a href="./unterricht.html" target="_blank">Unterricht</a>
-                    <a href="./kontakt.html" target="_blank">Kontakt</a>
+                    <a href="./haeuser.html">Häuser</a>
+                    <a href="./unterricht.html">Unterricht</a>
+                    <a href="./kontakt.html">Kontakt</a>
                 </nav>
                 <hr>
             </header>
@@ -114,7 +123,7 @@
 
             </main>
 
-            <footer class="gold" id="noshadow">
+            <footer class="gold noshadow">
                 <hr>
                 <p>&copy; 2026 Hogwarts-Online created by Beata Cegledi-Nanasi</p>
             </footer>
